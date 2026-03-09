@@ -1,0 +1,1186 @@
+/* ================================================
+   CAFÉ CỔ ĐIỂN — site.css
+   Palette: #2C3639 | #3F4E4F | #A27B5C | #DCD7C9
+   Fonts:
+     - Playfair Display  → tiêu đề h1/h2/h3
+     - Cormorant Garamond → italic trang trí
+     - Be Vietnam Pro    → body, nav, button, giá
+   ================================================ */
+
+/* ---- CSS Variables ---- */
+:root {
+    --dark-teal: #2C3639;
+    --medium-teal: #3F4E4F;
+    --warm-brown: #A27B5C;
+    --cream: #DCD7C9;
+    --dark-teal-light: #3a4a4e;
+    --medium-teal-light: #526162;
+    --warm-brown-light: #b8906e;
+    --warm-brown-dark: #8a6545;
+    --cream-dark: #c8c2b0;
+    --cream-darker: #b5ae9a;
+    --white: #ffffff;
+    --light-bg: #f5f2ec;
+}
+
+/* ---- Reset & Base ---- */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 0.95rem;
+    background-color: var(--light-bg);
+    color: var(--dark-teal);
+    line-height: 1.7;
+}
+
+/* Font phân cấp rõ ràng */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    line-height: 1.25;
+}
+
+/* Italic dùng Cormorant cho cảm giác cổ điển */
+em, i.font-decorative {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+}
+
+/* Giá tiền & số liệu dùng Be Vietnam Pro tabular */
+.product-price,
+.stat-item h3,
+.product-detail-price {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ======================================
+   TOP BAR
+   ====================================== */
+.top-bar {
+    background-color: var(--dark-teal);
+    color: var(--cream);
+    font-size: 0.82rem;
+}
+
+    .top-bar small {
+        color: var(--cream);
+        opacity: 0.9;
+    }
+
+.social-icon {
+    color: var(--cream);
+    text-decoration: none;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+    .social-icon:hover {
+        color: var(--warm-brown-light);
+        opacity: 1;
+    }
+
+/* ======================================
+   NAVBAR
+   ====================================== */
+.main-navbar {
+    background-color: var(--medium-teal);
+    box-shadow: 0 2px 15px rgba(44,54,57,0.3);
+    padding: 0.75rem 0;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+}
+
+    .brand-logo i {
+        color: var(--warm-brown-light);
+        font-size: 1.5rem;
+    }
+
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--cream);
+    letter-spacing: 0.04em;
+    margin-left: 0.5rem;
+}
+
+.main-navbar .nav-link {
+    color: var(--cream) !important;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 0.5rem 0.9rem !important;
+    transition: color 0.2s;
+}
+
+    .main-navbar .nav-link:hover {
+        color: var(--warm-brown-light) !important;
+    }
+
+.main-navbar .dropdown-menu {
+    background-color: var(--dark-teal);
+    border: 1px solid var(--medium-teal);
+    border-top: 2px solid var(--warm-brown);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.main-navbar .dropdown-item {
+    color: var(--cream);
+    font-size: 0.87rem;
+    transition: all 0.2s;
+    padding: 0.5rem 1.2rem;
+}
+
+    .main-navbar .dropdown-item:hover {
+        background-color: var(--medium-teal);
+        color: var(--warm-brown-light);
+        padding-left: 1.5rem;
+    }
+
+.main-navbar .dropdown-divider {
+    border-color: var(--medium-teal);
+}
+
+.navbar-toggler {
+    border-color: var(--cream) !important;
+}
+
+.navbar-toggler-icon {
+    filter: invert(1);
+}
+
+.search-input {
+    background-color: rgba(220,215,201,0.15);
+    border: 1px solid rgba(220,215,201,0.3);
+    color: var(--cream);
+    border-radius: 4px 0 0 4px;
+    font-size: 0.87rem;
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+    .search-input::placeholder {
+        color: rgba(220,215,201,0.6);
+    }
+
+    .search-input:focus {
+        background-color: rgba(220,215,201,0.2);
+        border-color: var(--warm-brown);
+        color: var(--cream);
+        box-shadow: none;
+    }
+
+.btn-search {
+    background-color: var(--warm-brown);
+    color: white;
+    border-radius: 0 4px 4px 0;
+    border: 1px solid var(--warm-brown);
+    transition: background-color 0.2s;
+    padding: 0.375rem 0.75rem;
+}
+
+    .btn-search:hover {
+        background-color: var(--warm-brown-dark);
+        color: white;
+    }
+
+/* ======================================
+   HERO BANNER
+   ====================================== */
+.hero-banner {
+    background: linear-gradient(135deg, var(--dark-teal) 0%, var(--medium-teal) 60%, var(--warm-brown-dark) 100%);
+    color: var(--cream);
+    padding: 90px 0 75px;
+    position: relative;
+    overflow: hidden;
+}
+
+    .hero-banner::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23A27B5C' fill-opacity='0.07'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        opacity: 0.5;
+    }
+
+/* Hero title — 2 dòng tách biệt rõ */
+.hero-title {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 1.25rem;
+}
+
+.hero-title-main {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.4rem;
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.1;
+    display: block;
+}
+
+.hero-title-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 3.1rem;
+    font-weight: 600;
+    color: var(--cream);
+    line-height: 1.25;
+    display: block;
+    margin-top: 0.4rem; /* khoảng cách rõ hơn giữa 2 dòng */
+    padding-top: 0.1rem;
+}
+
+.hero-badge {
+    display: inline-block;
+    background-color: var(--warm-brown);
+    color: white;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.8rem;
+    border-radius: 2px;
+    margin-bottom: 1.25rem;
+}
+
+.hero-subtitle {
+    font-size: 1rem;
+    color: var(--cream-dark);
+    font-weight: 300;
+    line-height: 1.75;
+    max-width: 500px;
+}
+
+.btn-hero-primary {
+    background-color: var(--warm-brown);
+    color: white;
+    border: 2px solid var(--warm-brown);
+    padding: 0.7rem 1.75rem;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: 4px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+}
+
+    .btn-hero-primary:hover {
+        background-color: transparent;
+        color: var(--warm-brown-light);
+        border-color: var(--warm-brown-light);
+    }
+
+.btn-hero-outline {
+    background-color: transparent;
+    color: var(--cream);
+    border: 2px solid rgba(220,215,201,0.5);
+    padding: 0.7rem 1.75rem;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: 4px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s;
+}
+
+    .btn-hero-outline:hover {
+        border-color: var(--cream);
+        color: var(--cream);
+        background-color: rgba(220,215,201,0.1);
+    }
+
+.hero-stats {
+    margin-top: 2.5rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid rgba(220,215,201,0.2);
+}
+
+.stat-item {
+    padding-right: 1rem;
+}
+
+    .stat-item h3 {
+        font-size: 1.9rem;
+        color: var(--warm-brown-light);
+        font-weight: 700;
+        margin-bottom: 0.15rem;
+        font-family: 'Be Vietnam Pro', sans-serif;
+    }
+
+    .stat-item p {
+        color: var(--cream-dark);
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 0;
+        font-family: 'Be Vietnam Pro', sans-serif;
+    }
+
+.hero-coffee-icon {
+    font-size: 11rem;
+    color: rgba(162,123,92,0.12);
+    position: absolute;
+    right: -1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* ======================================
+   SECTION COMMON
+   ====================================== */
+.section-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-teal);
+    font-weight: 700;
+}
+
+.section-divider {
+    width: 55px;
+    height: 3px;
+    background: linear-gradient(to right, var(--warm-brown), var(--warm-brown-light));
+    margin: 0.9rem auto 0;
+    border-radius: 2px;
+}
+
+.section-subtitle {
+    color: var(--medium-teal);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    margin-bottom: 0.5rem;
+}
+
+/* ======================================
+   FEATURE BOXES
+   ====================================== */
+.feature-box {
+    background: white;
+    border-radius: 10px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 2px 15px rgba(44,54,57,0.06);
+    transition: transform 0.3s, border-top-color 0.3s;
+    border-top: 3px solid transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+    .feature-box:hover {
+        transform: translateY(-4px);
+        border-top-color: var(--warm-brown);
+    }
+
+.feature-icon {
+    width: 58px;
+    height: 58px;
+    background: linear-gradient(135deg, var(--cream), var(--cream-dark));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.2rem;
+    font-size: 1.4rem;
+    color: var(--warm-brown);
+    flex-shrink: 0;
+}
+
+.feature-box h5 {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-teal);
+    font-size: 1rem;
+    margin-bottom: 0.6rem;
+}
+
+.feature-box p {
+    color: var(--medium-teal);
+    font-size: 0.86rem;
+    line-height: 1.65;
+    margin-bottom: 0;
+    flex-grow: 1;
+}
+
+/* ======================================
+   CATEGORY CARDS
+   ====================================== */
+.category-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(44,54,57,0.07);
+    transition: all 0.3s;
+    text-decoration: none;
+    display: block;
+}
+
+    .category-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 25px rgba(44,54,57,0.12);
+    }
+
+.category-card-icon {
+    background: linear-gradient(135deg, var(--medium-teal), var(--dark-teal));
+    height: 95px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.4rem;
+    color: var(--cream);
+}
+
+.category-card-body {
+    padding: 1.1rem;
+    text-align: center;
+}
+
+    .category-card-body h5 {
+        font-family: 'Playfair Display', serif;
+        color: var(--dark-teal);
+        font-size: 1rem;
+        margin-bottom: 0.2rem;
+    }
+
+    .category-card-body p {
+        color: var(--medium-teal);
+        font-size: 0.8rem;
+        margin-bottom: 0;
+    }
+
+/* ======================================
+   PRODUCT CARDS — Nút hover trên ảnh
+   ====================================== */
+.product-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 15px rgba(44,54,57,0.08);
+    transition: all 0.3s ease;
+    border: none;
+}
+
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(44,54,57,0.14);
+    }
+
+/* Wrapper ảnh */
+.card-img-wrapper {
+    overflow: hidden;
+    height: 200px;
+    position: relative;
+    background-color: var(--cream);
+    flex-shrink: 0;
+}
+
+.card-img-top {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+    display: block;
+}
+
+.product-card:hover .card-img-top {
+    transform: scale(1.07);
+}
+
+/* Badge nổi bật */
+.product-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: var(--warm-brown);
+    color: white;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 0.18rem 0.55rem;
+    border-radius: 3px;
+    z-index: 5;
+}
+
+/* ---- Action buttons nổi — hiện khi hover card ---- */
+.card-actions {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    opacity: 0;
+    transform: translateX(10px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 10;
+}
+
+.product-card:hover .card-actions {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.card-action-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.93);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    transition: all 0.2s;
+    border: 1.5px solid rgba(255,255,255,0.7);
+    color: var(--dark-teal);
+}
+
+    .card-action-btn:hover {
+        transform: scale(1.12);
+    }
+
+.card-action-view:hover {
+    background: var(--warm-brown);
+    color: white;
+    border-color: var(--warm-brown);
+}
+
+.card-action-edit:hover {
+    background: var(--dark-teal);
+    color: white;
+    border-color: var(--dark-teal);
+}
+
+.card-action-delete:hover {
+    background: #dc3545;
+    color: white;
+    border-color: #dc3545;
+}
+
+/* Card body */
+.product-card .card-body {
+    padding: 0.9rem 1rem 1rem !important;
+}
+
+.product-card .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--dark-teal);
+    font-weight: 600;
+    margin-bottom: 0.3rem !important;
+    line-height: 1.3;
+}
+
+.product-card .card-text {
+    color: var(--medium-teal);
+    font-size: 0.82rem;
+    line-height: 1.55;
+    /* clamp cố định 2 dòng để các card đều nhau */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.5em;
+    margin-bottom: 0;
+}
+
+.product-category-badge {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    background-color: var(--cream);
+    color: var(--medium-teal);
+    border-radius: 20px;
+    padding: 0.18rem 0.6rem;
+}
+
+.product-price {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--warm-brown);
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(220,215,201,0.5);
+    margin-top: 0.5rem;
+}
+
+/* Product detail page */
+.product-detail-img {
+    width: 100%;
+    max-height: 450px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(44,54,57,0.15);
+}
+
+.product-detail-price {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--warm-brown);
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+/* ======================================
+   BUTTONS
+   ====================================== */
+.btn-primary-cafe {
+    background-color: var(--warm-brown);
+    color: white;
+    border: 2px solid var(--warm-brown);
+    padding: 0.5rem 1.25rem;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-weight: 600;
+    font-size: 0.88rem;
+    border-radius: 4px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.25s;
+}
+
+    .btn-primary-cafe:hover {
+        background-color: var(--warm-brown-dark);
+        border-color: var(--warm-brown-dark);
+        color: white;
+    }
+
+.btn-outline-cafe {
+    background-color: transparent;
+    color: var(--warm-brown);
+    border: 2px solid var(--warm-brown);
+    padding: 0.5rem 1.25rem;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-weight: 600;
+    font-size: 0.88rem;
+    border-radius: 4px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.25s;
+}
+
+    .btn-outline-cafe:hover {
+        background-color: var(--warm-brown);
+        color: white;
+    }
+
+.btn-dark-cafe {
+    background-color: var(--dark-teal);
+    color: var(--cream);
+    border: 2px solid var(--dark-teal);
+    padding: 0.5rem 1.25rem;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-weight: 600;
+    font-size: 0.88rem;
+    border-radius: 4px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.25s;
+}
+
+    .btn-dark-cafe:hover {
+        background-color: var(--medium-teal);
+        border-color: var(--medium-teal);
+        color: var(--cream);
+    }
+
+.btn-delete-cafe {
+    background-color: rgba(220,53,69,0.08);
+    color: #dc3545;
+    border: 2px solid rgba(220,53,69,0.3);
+    border-radius: 4px;
+    padding: 0.5rem 1.25rem;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-weight: 600;
+    font-size: 0.88rem;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.25s;
+}
+
+    .btn-delete-cafe:hover {
+        background-color: #dc3545;
+        color: white;
+        border-color: #dc3545;
+    }
+
+/* ======================================
+   CATEGORY FILTER
+   ====================================== */
+.category-filter {
+    background: white;
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 2px 10px rgba(44,54,57,0.07);
+}
+
+.filter-label {
+    color: var(--medium-teal);
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    white-space: nowrap;
+}
+
+.filter-btn {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border-radius: 20px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 0.81rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid var(--cream-dark);
+    color: var(--medium-teal);
+    background-color: white;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+    .filter-btn:hover, .filter-btn.active {
+        background-color: var(--warm-brown);
+        border-color: var(--warm-brown);
+        color: white;
+    }
+
+/* Search alert */
+.search-alert {
+    background: rgba(162,123,92,0.1);
+    border: 1px solid rgba(162,123,92,0.3);
+    border-radius: 8px;
+    color: var(--dark-teal);
+    padding: 0.75rem 1rem;
+    font-size: 0.88rem;
+}
+
+.search-alert-clear {
+    color: var(--warm-brown);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+    .search-alert-clear:hover {
+        text-decoration: underline;
+    }
+
+/* ======================================
+   PAGE HEADER
+   ====================================== */
+.page-header {
+    background: linear-gradient(135deg, var(--dark-teal) 0%, var(--medium-teal) 100%);
+    color: var(--cream);
+    padding: 2.5rem 0;
+    margin-bottom: 2rem;
+}
+
+    .page-header h1 {
+        color: var(--cream);
+        margin-bottom: 0.3rem;
+    }
+
+    .page-header .breadcrumb {
+        background: none;
+        padding: 0;
+        margin: 0;
+        font-size: 0.83rem;
+    }
+
+    .page-header .breadcrumb-item,
+    .page-header .breadcrumb-item a {
+        color: var(--cream-dark);
+        text-decoration: none;
+    }
+
+        .page-header .breadcrumb-item.active {
+            color: var(--warm-brown-light);
+        }
+
+        .page-header .breadcrumb-item + .breadcrumb-item::before {
+            color: rgba(220,215,201,0.4);
+        }
+
+/* ======================================
+   FORMS
+   ====================================== */
+.form-card {
+    background: white;
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 2px 15px rgba(44,54,57,0.08);
+}
+
+.form-label {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-weight: 600;
+    color: var(--dark-teal);
+    font-size: 0.87rem;
+    letter-spacing: 0.02em;
+}
+
+.form-control, .form-select {
+    border: 2px solid var(--cream-dark);
+    color: var(--dark-teal);
+    border-radius: 4px;
+    transition: border-color 0.2s;
+    font-size: 0.9rem;
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+    .form-control:focus, .form-select:focus {
+        border-color: var(--warm-brown);
+        box-shadow: 0 0 0 3px rgba(162,123,92,0.12);
+        color: var(--dark-teal);
+    }
+
+/* ======================================
+   TABLE
+   ====================================== */
+.cafe-table {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 15px rgba(44,54,57,0.08);
+}
+
+    .cafe-table thead {
+        background-color: var(--dark-teal);
+        color: var(--cream);
+    }
+
+        .cafe-table thead th {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            padding: 0.9rem 1rem;
+            border: none;
+            color: var(--cream);
+        }
+
+    .cafe-table tbody tr {
+        transition: background-color 0.2s;
+        border-bottom: 1px solid rgba(220,215,201,0.4);
+    }
+
+        .cafe-table tbody tr:hover {
+            background-color: rgba(220,215,201,0.15);
+        }
+
+    .cafe-table tbody td {
+        vertical-align: middle;
+        padding: 0.8rem 1rem;
+        color: var(--dark-teal);
+        font-size: 0.9rem;
+    }
+
+/* ======================================
+   ABOUT SECTION — contrast fix
+   ====================================== */
+.about-section {
+    background: linear-gradient(135deg, var(--dark-teal) 0%, var(--medium-teal) 100%);
+}
+
+.about-label {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--warm-brown-light); /* ← rõ trên nền tối */
+    margin-bottom: 0.75rem;
+}
+
+.about-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--cream); /* ← trắng ngà, không bị lẫn */
+    line-height: 1.3;
+    margin-bottom: 1.1rem;
+}
+
+.about-title-sub {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 2rem;
+    color: var(--cream);
+    margin-top: 0.15rem;
+}
+
+.about-desc {
+    color: var(--cream-dark); /* ← sáng hơn medium-teal */
+    font-size: 0.93rem;
+    line-height: 1.85;
+    margin-bottom: 1.5rem;
+}
+
+/* Hours cards */
+.hours-card {
+    background: rgba(220,215,201,0.12);
+    border: 1px solid rgba(220,215,201,0.18);
+    border-left: 3px solid var(--warm-brown);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+}
+
+.hours-title {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--warm-brown-light); /* ← warm brown nhạt — dễ thấy */
+    margin-bottom: 0.2rem;
+}
+
+.hours-time {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 0.85rem;
+    color: var(--cream-dark);
+}
+
+/* About info cards bên phải */
+.about-info-card {
+    background: rgba(220,215,201,0.1);
+    border: 1px solid rgba(220,215,201,0.16);
+    border-radius: 8px;
+    padding: 1.1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    transition: background 0.2s;
+}
+
+    .about-info-card:hover {
+        background: rgba(220,215,201,0.16);
+    }
+
+.about-info-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(162,123,92,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--warm-brown-light); /* ← icon rõ */
+    font-size: 0.95rem;
+}
+
+.about-info-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+    .about-info-text strong {
+        font-family: 'Be Vietnam Pro', sans-serif;
+        font-weight: 700;
+        font-size: 0.9rem;
+        color: var(--cream); /* ← trắng ngà trên nền tối */
+    }
+
+    .about-info-text span {
+        font-family: 'Be Vietnam Pro', sans-serif;
+        font-size: 0.82rem;
+        color: var(--cream-dark); /* ← đủ sáng trên nền tối */
+        line-height: 1.5;
+    }
+
+/* ======================================
+   FOOTER
+   ====================================== */
+.main-footer {
+    background-color: var(--dark-teal);
+    color: var(--cream);
+}
+
+.footer-top {
+    border-bottom: 1px solid rgba(220,215,201,0.1);
+}
+
+.footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+}
+
+    .footer-brand i {
+        color: var(--warm-brown-light);
+    }
+
+.footer-text {
+    color: var(--cream-dark);
+    font-size: 0.87rem;
+    line-height: 1.8;
+}
+
+.footer-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--warm-brown-light);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.9rem;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+    .footer-links li {
+        margin-bottom: 0.45rem;
+    }
+
+    .footer-links a {
+        color: var(--cream-dark);
+        text-decoration: none;
+        font-size: 0.87rem;
+        transition: color 0.2s;
+    }
+
+        .footer-links a:hover {
+            color: var(--warm-brown-light);
+        }
+
+.footer-contact {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+    .footer-contact li {
+        color: var(--cream-dark);
+        font-size: 0.87rem;
+        margin-bottom: 0.55rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .footer-contact i {
+        color: var(--warm-brown-light);
+        width: 14px;
+        margin-top: 0.15rem;
+    }
+
+.footer-social {
+    width: 34px;
+    height: 34px;
+    background-color: rgba(220,215,201,0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.82rem;
+    transition: all 0.2s;
+}
+
+    .footer-social:hover {
+        background-color: var(--warm-brown);
+        color: white;
+    }
+
+.footer-bottom {
+    background-color: rgba(0,0,0,0.2);
+}
+
+    .footer-bottom small {
+        color: var(--cream-dark);
+        font-size: 0.78rem;
+    }
+
+/* ======================================
+   TOAST
+   ====================================== */
+.toast-success {
+    background-color: white;
+    border-left: 4px solid #28a745;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* ======================================
+   EMPTY STATE
+   ====================================== */
+.empty-state {
+    padding: 4rem 2rem;
+    text-align: center;
+    color: var(--medium-teal);
+}
+
+    .empty-state i {
+        font-size: 3.5rem;
+        opacity: 0.25;
+        margin-bottom: 0.75rem;
+    }
+
+/* ======================================
+   PLACEHOLDER ảnh chưa có
+   ====================================== */
+.img-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--cream) 0%, var(--cream-dark) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--medium-teal);
+    font-size: 2.5rem;
+    opacity: 0.55;
+}
+
+/* ======================================
+   RESPONSIVE
+   ====================================== */
+@media (max-width: 991px) {
+    .hero-title-main {
+        font-size: 2.6rem;
+    }
+
+    .hero-title-sub {
+        font-size: 2.4rem;
+    }
+
+    .hero-coffee-icon {
+        display: none;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-title-main {
+        font-size: 2rem;
+    }
+
+    .hero-title-sub {
+        font-size: 1.85rem;
+    }
+
+    .brand-name {
+        font-size: 1.2rem;
+    }
+
+    .about-title {
+        font-size: 1.75rem;
+    }
+
+    .about-title-sub {
+        font-size: 1.6rem;
+    }
+}

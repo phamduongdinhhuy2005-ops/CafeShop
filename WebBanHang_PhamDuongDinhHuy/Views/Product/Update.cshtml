@@ -1,0 +1,115 @@
+﻿@model WebBanHang_PhamDuongDinhHuy.Models.Product
+@{
+    ViewData["Title"] = "Cập Nhật Sản Phẩm";
+}
+
+<!-- Page Header -->
+<div class="page-header">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index"><i class="fas fa-home me-1"></i>Trang Chủ</a></li>
+                <li class="breadcrumb-item"><a asp-controller="Product" asp-action="Index">Thực Đơn</a></li>
+                <li class="breadcrumb-item active">Chỉnh Sửa</li>
+            </ol>
+        </nav>
+        <h1><i class="fas fa-edit me-2" style="color:var(--warm-brown-light)"></i>Chỉnh Sửa: @Model.Name</h1>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="form-card">
+                <form asp-action="Update" method="post" enctype="multipart/form-data">
+                    <input type="hidden" asp-for="Id" />
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                    <div class="row g-4">
+                        <div class="col-md-8">
+                            <label asp-for="Name" class="form-label">
+                                <i class="fas fa-tag me-1" style="color:var(--warm-brown)"></i> Tên Sản Phẩm *
+                            </label>
+                            <input asp-for="Name" class="form-control" />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label asp-for="Price" class="form-label">
+                                <i class="fas fa-tag me-1" style="color:var(--warm-brown)"></i> Giá (VNĐ) *
+                            </label>
+                            <input asp-for="Price" class="form-control" />
+                            <span asp-validation-for="Price" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-12">
+                            <label asp-for="Description" class="form-label">
+                                <i class="fas fa-align-left me-1" style="color:var(--warm-brown)"></i> Mô Tả
+                            </label>
+                            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                        </div>
+
+                        <div class="col-12">
+                            <label asp-for="CategoryId" class="form-label">
+                                <i class="fas fa-folder me-1" style="color:var(--warm-brown)"></i> Danh Mục *
+                            </label>
+                            <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select"></select>
+                            <span asp-validation-for="CategoryId" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">
+                                <i class="fas fa-image me-1" style="color:var(--warm-brown)"></i> Hình Ảnh Mới (để trống nếu không thay đổi)
+                            </label>
+                            <input type="file" name="imageUrl" class="form-control" accept="image/*" id="imageInput" />
+                        </div>
+                    </div>
+
+                    <hr style="border-color:var(--cream-dark); margin:2rem 0;" />
+
+                    <div class="d-flex gap-3">
+                        <button type="submit" class="btn-primary-cafe">
+                            <i class="fas fa-save me-2"></i> Lưu Thay Đổi
+                        </button>
+                        <a asp-action="Display" asp-route-id="@Model.Id" class="btn-dark-cafe">
+                            <i class="fas fa-eye me-2"></i> Xem Chi Tiết
+                        </a>
+                        <a asp-action="Index" class="btn-outline-cafe">
+                            <i class="fas fa-arrow-left me-2"></i> Quay Lại
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Preview Column -->
+        <div class="col-lg-4">
+            <div class="form-card text-center">
+                <h6 class="mb-3" style="color:var(--dark-teal); font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.08em;">
+                    <i class="fas fa-image me-1"></i> Hình Ảnh Hiện Tại
+                </h6>
+                <img id="previewImage"
+                     src="@(string.IsNullOrEmpty(Model.ImageUrl) ? "/images/products/default-coffee.jpg" : Model.ImageUrl)"
+                     alt="@Model.Name"
+                     onerror="this.src='/images/products/default-coffee.jpg'"
+                     style="width:100%; max-height:220px; object-fit:cover; border-radius:8px; border:3px solid var(--cream);" />
+                <p class="mt-2 small" style="color:var(--medium-teal);">Chọn file mới để cập nhật ảnh</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('imageInput').addEventListener('change', function (event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById('previewImage').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+}

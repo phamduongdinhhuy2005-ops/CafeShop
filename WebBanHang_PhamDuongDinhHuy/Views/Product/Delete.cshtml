@@ -1,0 +1,68 @@
+﻿@model WebBanHang_PhamDuongDinhHuy.Models.Product
+@{
+    ViewData["Title"] = "Xóa Sản Phẩm";
+}
+
+<!-- Page Header -->
+<div class="page-header" style="background: linear-gradient(135deg, #8b1a1a, #c0392b);">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index"><i class="fas fa-home me-1"></i>Trang Chủ</a></li>
+                <li class="breadcrumb-item"><a asp-controller="Product" asp-action="Index">Thực Đơn</a></li>
+                <li class="breadcrumb-item active">Xóa Sản Phẩm</li>
+            </ol>
+        </nav>
+        <h1><i class="fas fa-trash me-2"></i>Xóa Sản Phẩm</h1>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="form-card text-center">
+                <!-- Warning Icon -->
+                <div style="width:80px; height:80px; background:rgba(220,53,69,0.1); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 1.5rem;">
+                    <i class="fas fa-exclamation-triangle fa-2x" style="color:#dc3545;"></i>
+                </div>
+
+                <h4 style="color:var(--dark-teal);">Xác Nhận Xóa Sản Phẩm</h4>
+                <p style="color:var(--medium-teal);">Bạn có chắc chắn muốn xóa sản phẩm này không? Hành động này không thể hoàn tác.</p>
+
+                <!-- Product Info Card -->
+                <div style="background:var(--cream); border-radius:8px; padding:1.25rem; margin:1.5rem 0; text-align:left;">
+                    <div class="d-flex gap-3 align-items-start">
+                        <img src="@(string.IsNullOrEmpty(Model.ImageUrl) ? "/images/products/default-coffee.jpg" : Model.ImageUrl)"
+                             alt="@Model.Name"
+                             onerror="this.src='/images/products/default-coffee.jpg'"
+                             style="width:80px; height:80px; object-fit:cover; border-radius:8px; flex-shrink:0;" />
+                        <div>
+                            <h5 style="color:var(--dark-teal); margin-bottom:0.25rem;">@Model.Name</h5>
+                            <p class="mb-1 small" style="color:var(--medium-teal);">@Model.Description</p>
+                            <strong style="color:var(--warm-brown);">@Model.Price.ToString("N0")đ</strong>
+                            @if (Model.Category != null)
+                            {
+                                <span class="product-category-badge ms-2">@Model.Category.Name</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <form asp-action="DeleteConfirmed" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="d-flex gap-3 justify-content-center">
+                        <button type="submit"
+                                class="text-decoration-none"
+                                style="background:#dc3545; color:white; border:2px solid #dc3545; border-radius:4px; padding:0.6rem 1.5rem; font-weight:600; font-size:0.88rem; cursor:pointer;">
+                            <i class="fas fa-trash me-2"></i> Xóa Vĩnh Viễn
+                        </button>
+                        <a asp-action="Index" class="btn-outline-cafe">
+                            <i class="fas fa-arrow-left me-2"></i> Hủy Bỏ
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

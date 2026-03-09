@@ -1,0 +1,274 @@
+﻿@model IEnumerable<WebBanHang_PhamDuongDinhHuy.Models.Product>
+@{
+    ViewData["Title"] = "Trang Chủ";
+}
+
+<!-- Hero Banner -->
+<section class="hero-banner">
+    <div class="container position-relative">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <span class="hero-badge">
+                    <i class="fas fa-mug-hot me-1"></i> KHAI TRƯƠNG 2024
+                </span>
+                <h1 class="hero-title">
+                    <span class="hero-title-main">Hương Vị Cà Phê</span>
+                    <span class="hero-title-sub">Cổ Điển Việt Nam</span>
+                </h1>
+                <p class="hero-subtitle mb-4">
+                    Từng tách cà phê được pha chế tỉ mỉ bởi barista lành nghề với những hạt cà phê
+                    thượng hạng từ vùng Tây Nguyên — nơi hội tụ đất đỏ và sương mai.
+                </p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a asp-controller="Product" asp-action="Index" class="btn-hero-primary">
+                        <i class="fas fa-utensils me-2"></i> Xem Thực Đơn
+                    </a>
+                    <a href="#featured" class="btn-hero-outline">
+                        <i class="fas fa-star me-2"></i> Nổi Bật
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="row g-0">
+                        <div class="col-4 stat-item">
+                            <h3>50+</h3>
+                            <p>LOẠI THỨC UỐNG</p>
+                        </div>
+                        <div class="col-4 stat-item">
+                            <h3>10+</h3>
+                            <p>NĂM KINH NGHIỆM</p>
+                        </div>
+                        <div class="col-4 stat-item">
+                            <h3>5K+</h3>
+                            <p>KHÁCH HÀNG YÊU THÍCH</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <i class="fas fa-mug-hot hero-coffee-icon"></i>
+    </div>
+</section>
+
+<!-- Feature Boxes -->
+<section class="py-5" style="background-color: var(--light-bg);">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6 d-flex">
+                <div class="feature-box w-100">
+                    <div class="feature-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h5>100% Nguyên Chất</h5>
+                    <p>Hạt cà phê chọn lọc từ vùng đất bazan Tây Nguyên, rang mộc không pha trộn.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 d-flex">
+                <div class="feature-box w-100">
+                    <div class="feature-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h5>Barista Chuyên Nghiệp</h5>
+                    <p>Đội ngũ pha chế được đào tạo bài bản, mang đến ly cà phê hoàn hảo mỗi lần.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 d-flex">
+                <div class="feature-box w-100">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck-fast"></i>
+                    </div>
+                    <h5>Giao Hàng Nhanh</h5>
+                    <p>Đặt online — nhận ngay tại nhà. Đảm bảo nóng hổi trong vòng 30 phút.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 d-flex">
+                <div class="feature-box w-100">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h5>Thân Thiện Môi Trường</h5>
+                    <p>Sử dụng bao bì tái chế, góp phần bảo vệ môi trường cùng bạn.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories -->
+<section class="py-5" style="background-color: var(--cream);">
+    <div class="container">
+        <div class="text-center mb-4">
+            <p class="section-subtitle">KHÁM PHÁ</p>
+            <h2 class="section-title">Danh Mục Của Chúng Tôi</h2>
+            <div class="section-divider"></div>
+        </div>
+        @if (ViewBag.Categories != null)
+        {
+            <div class="row g-4 justify-content-center">
+                @foreach (var cat in ViewBag.Categories)
+                {
+                    <div class="col-lg-3 col-md-6">
+                        <a asp-controller="Product" asp-action="Index"
+                           asp-route-categoryId="@cat.Id" class="category-card">
+                            <div class="category-card-icon">
+                                @if (cat.Name.Contains("Cà Phê") || cat.Name.Contains("Ca Phe"))
+                                {
+                                    <i class="fas fa-mug-hot"></i>
+                                }
+                                else if (cat.Name.Contains("Trà") || cat.Name.Contains("Tra"))
+                                {
+                                    <i class="fas fa-leaf"></i>
+                                }
+                                else if (cat.Name.Contains("Bánh") || cat.Name.Contains("Banh"))
+                                {
+                                    <i class="fas fa-birthday-cake"></i>
+                                }
+                                else
+                                {
+                                    <i class="fas fa-glass-water"></i>
+                                }
+                            </div>
+                            <div class="category-card-body">
+                                <h5>@cat.Name</h5>
+                                <p>@(cat.Products?.Count ?? 0) sản phẩm</p>
+                            </div>
+                        </a>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="py-5" id="featured" style="background-color: var(--light-bg);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="section-subtitle">ĐƯỢC YÊU THÍCH NHẤT</p>
+            <h2 class="section-title">Sản Phẩm Nổi Bật</h2>
+            <div class="section-divider"></div>
+        </div>
+        @if (ViewBag.FeaturedProducts != null)
+        {
+            <div class="row g-4">
+                @foreach (var product in ViewBag.FeaturedProducts)
+                {
+                    <div class="col-lg-3 col-md-6 d-flex">
+                        <div class="product-card w-100 d-flex flex-column">
+                            <div class="card-img-wrapper">
+                                <span class="product-badge">
+                                    <i class="fas fa-star me-1"></i> NỔI BẬT
+                                </span>
+                                <img src="@(string.IsNullOrEmpty(product.ImageUrl) ? "/images/products/default-coffee.jpg" : product.ImageUrl)"
+                                     class="card-img-top"
+                                     alt="@product.Name"
+                                     onerror="this.onerror=null;this.src='/images/products/default-coffee.jpg';" />
+                            </div>
+                            <div class="card-body d-flex flex-column flex-grow-1 p-3">
+                                <span class="product-category-badge mb-2 d-inline-block">
+                                    @product.Category?.Name
+                                </span>
+                                <h5 class="card-title mb-1">@product.Name</h5>
+                                <p class="card-text flex-grow-1">
+                                    @(string.IsNullOrEmpty(product.Description) ? "Thức uống đặc trưng của Café Cổ Điển." : product.Description)
+                                </p>
+                                <div class="mt-auto">
+                                    <div class="product-price mb-3">@product.Price.ToString("N0")đ</div>
+                                    <a asp-controller="Product" asp-action="Display"
+                                       asp-route-id="@product.Id"
+                                       class="btn-outline-cafe w-100 text-center">
+                                        <i class="fas fa-circle-info me-2"></i> Chi Tiết
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        <div class="text-center mt-5">
+            <a asp-controller="Product" asp-action="Index" class="btn-primary-cafe">
+                <i class="fas fa-border-all me-2"></i> Xem Tất Cả Sản Phẩm
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="py-5 about-section" id="about-story">
+    <div class="container">
+        <div class="row g-4 align-items-stretch">
+            <!-- Cột trái: nội dung -->
+            <div class="col-lg-6">
+                <div class="h-100 d-flex flex-column justify-content-center pe-lg-4">
+                    <p class="about-label">CÂU CHUYỆN CỦA CHÚNG TÔI</p>
+                    <h2 class="about-title">
+                        Hơn Một Tách Cà Phê,
+                        <span class="about-title-sub">Một Hương Vị</span>
+                    </h2>
+                    <p class="about-desc">
+                        Café Cổ Điển ra đời từ tình yêu với văn hoá cà phê Việt Nam — nơi mỗi góc quán là
+                        một câu chuyện, mỗi tách cà phê là một ký ức. Chúng tôi mang đến không gian yên tĩnh
+                        giữa lòng thành phố.
+                    </p>
+                    <div class="row g-3 mb-4">
+                        <div class="col-6">
+                            <div class="hours-card">
+                                <div class="hours-title">Thứ Hai – Thứ Sáu</div>
+                                <div class="hours-time">07:00 – 21:00</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="hours-card">
+                                <div class="hours-title">Cuối Tuần</div>
+                                <div class="hours-time">07:00 – 22:00</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <a asp-controller="Product" asp-action="Index" class="btn-hero-primary">
+                            <i class="fas fa-mug-hot me-2"></i> Xem Thực Đơn
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Cột phải: info cards -->
+            <div class="col-lg-6">
+                <div class="row g-3 h-100">
+                    <div class="col-6">
+                        <div class="about-info-card h-100">
+                            <div class="about-info-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="about-info-text">
+                                <strong>123 Đường Cà Phê</strong>
+                                <span>Quận 1, TP.HCM</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="about-info-card h-100">
+                            <div class="about-info-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="about-info-text">
+                                <strong>0909 123 456</strong>
+                                <span>hello@cafecodien.vn</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="about-info-card">
+                            <div class="about-info-icon">
+                                <i class="fas fa-wifi"></i>
+                            </div>
+                            <div class="about-info-text">
+                                <strong>Tiện Ích Quán</strong>
+                                <span>Free WiFi · Không gian yên tĩnh · Chỗ ngồi thoáng mát · Điều hoà mát lạnh</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
